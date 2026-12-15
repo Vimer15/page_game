@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/shop_page.css">
+    <title>Магазин</title>
+</head>
+<body>
+
+    <!-- Верхняя панель навигации (как на главной) -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="./index.html" class="brand">
+                <span class="brand-badge">CSDM</span>
+                <span class="brand-text">CS 1.6 SERVER</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="./index.html" class="nav-link">Главная страница</a>
+                <a href="#" class="nav-link active">Магазин</a>
+                <a href="#news" class="nav-link">Новости</a>
+                <a href="#forum" class="nav-link">Форум</a>
+                <a href="./index.html#about" class="nav-link">Про наш сервер CSDM</a>
+                <a href="./index.html#download" class="nav-link">Скачать нашу сборку Cs 1.6</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="./index.html#login" class="btn btn-login">Войти на сайт</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-head">
+            <span class="page-tag">Магазин</span>
+            <h1>Покупка привилегий</h1>
+            <p>Выбери сервер, привилегию, срок и способ привязки. Справа автоматически отображается информация о выбранной роли.</p>
+        </div>
+
+        <div class="shop-layout">
+
+            <!-- ============ ФОРМА ПОКУПКИ ============ -->
+            <section class="shop-form-card">
+                <form class="shop-form">
+
+                    <!-- Сервер -->
+                    <div class="form-group">
+                        <label for="shop-server">Выбрать сервер</label>
+                        <div class="select-wrap">
+                            <select id="shop-server">
+                                <option selected>Разнос 18+ | cs.bomb.ru | CSDM</option>
+                                <option>Классика CSDM | cs.bomb.ru | CSDM</option>
+                                <option>Deathmatch Hardcore | cs.bomb.ru | CSDM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Услуга (ТОЛЬКО названия ролей) -->
+                    <div class="form-group">
+                        <label for="shop-service">Выбрать услугу</label>
+                        <div class="select-wrap">
+                            <select id="shop-service">
+                                <option value="admin" selected>ADMIN</option>
+                                <option value="premium">PREMIUM-VIP</option>
+                                <option value="extra">EXTRA-VIP</option>
+                                <option value="super">SUPER-VIP</option>
+                                <option value="vip">VIP</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Тариф -->
+                    <div class="form-group">
+                        <label for="shop-tariff">Выбрать тариф</label>
+                        <div class="select-wrap">
+                            <select id="shop-tariff">
+                                <option selected disabled>Выбрать тариф</option>
+                                <option>30 дней — 800 ₽</option>
+                                <option>15 дней — 600 ₽</option>
+                                <option>10 дней — 400 ₽</option>
+                            </select>
+                        </div>
+                        <p class="form-hint">Цены в примере указаны для ADMIN; для остальных ролей они ниже и меняются в зависимости от привилегии.</p>
+                    </div>
+
+                    <!-- Тип привязки -->
+                    <div class="form-group">
+                        <label for="shop-bind">Выберите тип привязки</label>
+                        <div class="select-wrap">
+                            <select id="shop-bind">
+                                <option selected>Ник + пароль</option>
+                                <option>Steam ID</option>
+                                <option>Steam ID + пароль</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-full">Перейти к оплате</button>
+                    <p class="form-note">Нажимая кнопку, вы соглашаетесь с правилами магазина и политикой обработки персональных данных.</p>
+                </form>
+            </section>
+
+            <!-- ============ ПРАВАЯ КОЛОНКА: ИНФОРМАЦИЯ О РОЛИ ============ -->
+            <aside class="role-hint" aria-label="Информация о роли">
+                <div class="role-hint-header">
+                    <span class="role-hint-tag">Информация о роли</span>
+                </div>
+
+                <!-- ADMIN -->
+                <div class="role-panel role-admin">
+                    <h3>ADMIN</h3>
+                    <ul class="role-hint-list">
+                        <li>Доступ к ADMIN меню</li>
+                        <li>Группа ADMIN на сайте</li>
+                        <li>Префикс ADMIN в чате на сервере</li>
+                        <li>Возможности всех привилегий</li>
+                    </ul>
+                </div>
+
+                <!-- PREMIUM-VIP -->
+                <div class="role-panel role-premium">
+                    <h3>PREMIUM-VIP</h3>
+                    <ul class="role-hint-list">
+                        <li>Доступ к PREMIUM-VIP меню</li>
+                        <li>Группа PREMIUM-VIP на сайте</li>
+                        <li>Префикс PREMIUM-VIP в чате на сервере</li>
+                        <li>Прокачка пушки, раздатчика</li>
+                        <li>Меню оружий с повышенным уроном</li>
+                        <li>Скин пушки Азимов</li>
+                        <li>Установка 3х пушек</li>
+                    </ul>
+                </div>
+
+                <!-- EXTRA-VIP -->
+                <div class="role-panel role-extra">
+                    <h3>EXTRA-VIP</h3>
+                    <ul class="role-hint-list">
+                        <li>Доступ к EXTRA-VIP меню</li>
+                        <li>Группа EXTRA-VIP на сайте</li>
+                        <li>Префикс EXTRA-VIP в чате на сервере</li>
+                        <li>Прокачка пушки, раздатчика</li>
+                        <li>Меню оружий с повышенным уроном</li>
+                        <li>Скин пушки Азимов</li>
+                        <li>Установка 3х пушек</li>
+                    </ul>
+                </div>
+
+                <!-- SUPER-VIP -->
+                <div class="role-panel role-super">
+                    <h3>SUPER-VIP</h3>
+                    <ul class="role-hint-list">
+                        <li>Доступ к SUPER-VIP меню</li>
+                        <li>Группа SUPER-VIP на сайте</li>
+                        <li>Префикс SUPER-VIP в чате на сервере</li>
+                        <li>Прокачка пушки, раздатчика</li>
+                        <li>Меню оружий с повышенным уроном</li>
+                        <li>Скин пушки Азимов</li>
+                        <li>Установка 3х пушек</li>
+                    </ul>
+                </div>
+
+                <!-- VIP -->
+                <div class="role-panel role-vip">
+                    <h3>VIP</h3>
+                    <ul class="role-hint-list">
+                        <li>Доступ к VIP меню</li>
+                        <li>Группа VIP на сайте</li>
+                        <li>Префикс VIP в чате на сервере</li>
+                        <li>Прокачка пушки, раздатчика</li>
+                        <li>Меню оружий с повышенным уроном</li>
+                        <li>Скин пушки Азимов</li>
+                        <li>Установка 3х пушек</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>© 2026 CSDM Server. Все права защищены.</p>
+            <div class="footer-links">
+                <a href="./index.html#privacy" class="footer-link">Политика и обработка персональных данных</a>
+                <a href="./index.html" class="footer-link">Регистрация</a>
+                <a href="./index.html" class="footer-link">Войти</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
