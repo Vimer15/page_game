@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/index.css">
+    <link rel="stylesheet" href="../style/news_style.css">
+    <title>Новости — CSDM</title>
+</head>
+<body>
+
+    <!-- Скрытые переключатели состояний (чистый CSS без JS) -->
+    <input type="radio" name="ui-panel" id="panel-none" class="panel-input" checked>
+    <input type="radio" name="ui-panel" id="panel-login" class="panel-input">
+    <input type="radio" name="ui-panel" id="panel-register" class="panel-input">
+
+    <!-- Затемнение фона при открытом меню -->
+    <label for="panel-none" class="backdrop"></label>
+
+    <!-- Верхняя панель навигации -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">CSDM</span>
+                <span class="brand-text">CS 1.6 SERVER</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Главная страница</a>
+                <a href="shop_page.html" class="nav-link">Магазин</a>
+                <a href="news_page.html" class="nav-link active">Новости</a>
+                <a href="forum.html" class="nav-link ">Форум</a>
+                <a href="info_server.html" class="nav-link">Про наш сервер CSDM</a>
+                <a href="../style/download/cs16_setup_28186.exe" class="nav-link" download>Скачать нашу сборку Cs 1.6</a>
+            </nav>
+
+            <div class="nav-actions">
+                <label for="panel-login" class="btn btn-login">Войти на сайт</label>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= МЕНЮ ВХОДА ================= -->
+    <section class="popover popover-login" aria-label="Вход на сайт">
+        <div class="popover-header">
+            <h2>Вход на сайт</h2>
+            <label for="panel-none" class="close-btn" title="Закрыть">✕</label>
+        </div>
+
+        <form class="auth-form">
+            <div class="form-group">
+                <label for="login-user">Логин</label>
+                <input type="text" id="login-user" placeholder="Введите логин" autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="login-pass">Пароль</label>
+                <input type="password" id="login-pass" placeholder="Введите пароль" autocomplete="current-password">
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full">Войти</button>
+
+            <div class="auth-links">
+                <a href="#forgot">Забыл пароль</a>
+                <label for="panel-register" class="link-switch">Регистрация</label>
+            </div>
+        </form>
+    </section>
+
+    <!-- ================= МЕНЮ РЕГИСТРАЦИИ ================= -->
+    <section class="popover popover-register" aria-label="Регистрация">
+        <div class="popover-header">
+            <h2>Регистрация</h2>
+            <label for="panel-none" class="close-btn" title="Закрыть">✕</label>
+        </div>
+
+        <form class="auth-form">
+            <div class="form-group">
+                <label for="reg-login">Логин</label>
+                <input type="text" id="reg-login" placeholder="Придумайте логин">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-pass">Пароль</label>
+                <input type="password" id="reg-pass" placeholder="Придумайте пароль">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-pass2">Повторить пароль</label>
+                <input type="password" id="reg-pass2" placeholder="Повторите пароль">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" placeholder="example@mail.ru">
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full">Зарегистрироваться</button>
+
+            <div class="auth-links">
+                <span>Уже есть аккаунт?</span>
+                <label for="panel-login" class="link-switch">Войти</label>
+            </div>
+        </form>
+    </section>
+
+    <!-- ================= ОСНОВНОЙ КОНТЕНТ ================= -->
+    <main class="container">
+
+        <!-- Заголовок страницы -->
+        <section class="page-head">
+            <span class="hero-badge">Новости сервера</span>
+            <h1>Последние <span>новости</span> CSDM</h1>
+            <p class="page-subtitle">
+                Обновления сборки, ивенты, турниры и изменения на сервере CSDM.
+            </p>
+        </section>
+
+        <!-- Список новостей -->
+        <section class="news-list">
+
+            <!-- ===== ПОСТ 1 (с фото, раскрывается) ===== -->
+            <article class="news-card">
+                <!-- скрытый переключатель раскрытия -->
+                <input type="checkbox" id="news-1" class="news-toggle">
+
+                <div class="news-cover">
+                    <img src="../style/img/image.png" alt="Новая версия сборки CSDM 2.4">
+                </div>
+
+                <div class="news-meta">
+                    <span class="news-tag">Обновление</span>
+                    <span class="news-date">15 декабря 2026</span>
+                </div>
+
+                <h2>Новая версия сборки CSDM 2.4</h2>
+
+                <p class="news-excerpt">
+                    Мы выпустили обновление сборки: добавлены новые карты, оптимизирован
+                    баланс оружия и исправлены мелкие баги.
+                </p>
+
+                <!-- полный текст, скрыт по умолчанию -->
+                <div class="news-full">
+                    <p>
+                        Мы выпустили обновление сборки: добавлены новые карты, оптимизирован
+                        баланс оружия и исправлены мелкие баги. Сервер уже работает на новой версии,
+                        скачать архив можно в разделе «Скачать нашу сборку».
+                    </p>
+                    <p>
+                        В список изменений вошли: новая карта <strong>cs_assault_dm</strong>,
+                        переработанные спавны на <strong>de_dust2_dm</strong>, а также
+                        исправление бага с отображением HUD на некоторых разрешениях.
+                    </p>
+                    <p>
+                        Отдельно хотим поблагодарить игроков, которые присылали баг-репорты
+                        на форуме и в чате. Ваша обратная связь помогает делать сервер лучше.
+                    </p>
+                </div>
+
+                <label for="news-1" class="btn btn-secondary btn-sm news-toggle-label">
+                    <span class="label-open">Читать далее</span>
+                    <span class="label-close">Свернуть</span>
+                </label>
+            </article>
+
+            <!-- ===== ПОСТ 2 (без фото, раскрывается) ===== -->
+            <article class="news-card">
+                <input type="checkbox" id="news-2" class="news-toggle">
+
+                <div class="news-meta">
+                    <span class="news-tag">Ивент</span>
+                    <span class="news-date">12 декабря 2026</span>
+                </div>
+
+                <h2>Новогодний турнир по CSDM</h2>
+
+                <p class="news-excerpt">
+                    В конце декабря стартует турнир среди игроков сервера. Регистрация
+                    открыта до 25 декабря, призовой фонд — VIP-статусы и скины.
+                </p>
+
+                <div class="news-full">
+                    <p>
+                        В конце декабря стартует турнир среди игроков сервера. Регистрация
+                        открыта до 25 декабря, призовой фонд — VIP-статусы и скины.
+                        Следите за объявлениями в чате и на форуме.
+                    </p>
+                    <p>
+                        Формат: 5×5, двойное выбывание, карты — <strong>de_dust2_dm</strong>,
+                        <strong>cs_assault_dm</strong>, <strong>de_inferno_dm</strong>.
+                        Участие бесплатное, но требуется подтвердить состав команды в личном кабинете.
+                    </p>
+                </div>
+
+                <label for="news-2" class="btn btn-secondary btn-sm news-toggle-label">
+                    <span class="label-open">Читать далее</span>
+                    <span class="label-close">Свернуть</span>
+                </label>
+            </article>
+
+            <!-- ===== ПОСТ 3 (с фото) ===== -->
+            <article class="news-card">
+                <input type="checkbox" id="news-3" class="news-toggle">
+
+                <div class="news-cover">
+                    <img src="../style/img/news-3.jpg" alt="Скидки на VIP и наборы оружия">
+                </div>
+
+                <div class="news-meta">
+                    <span class="news-tag">Магазин</span>
+                    <span class="news-date">8 декабря 2026</span>
+                </div>
+
+                <h2>Скидки на VIP и наборы оружия</h2>
+
+                <p class="news-excerpt">
+                    До конца месяца действуют скидки на VIP-статус и наборы оружия.
+                    Успейте пополнить баланс и приобрести привилегии по выгодной цене.
+                </p>
+
+                <div class="news-full">
+                    <p>
+                        До конца месяца действуют скидки на VIP-статус и наборы оружия.
+                        Успейте пополнить баланс и приобрести привилегии по выгодной цене.
+                    </p>
+                    <p>
+                        Скидка на VIP — <strong>−30%</strong>, на наборы оружия — <strong>−20%</strong>.
+                        Акция действует до 31 декабря включительно, после чего цены вернутся к обычным.
+                    </p>
+                </div>
+
+                <div class="news-actions">
+                    <label for="news-3" class="btn btn-secondary btn-sm news-toggle-label">
+                        <span class="label-open">Читать далее</span>
+                        <span class="label-close">Свернуть</span>
+                    </label>
+                    <a href="shop_page.html" class="btn btn-primary btn-sm">Перейти в магазин</a>
+                </div>
+            </article>
+
+            <!-- ===== ПОСТ 4 (без фото) ===== -->
+            <article class="news-card">
+                <input type="checkbox" id="news-4" class="news-toggle">
+
+                <div class="news-meta">
+                    <span class="news-tag">Сервер</span>
+                    <span class="news-date">3 декабря 2026</span>
+                </div>
+
+                <h2>Профилактика сервера прошла успешно</h2>
+
+                <p class="news-excerpt">
+                    Плановые технические работы завершены. Сервер работает стабильно,
+                    пинг снижен, а администрация уже на посту.
+                </p>
+
+                <div class="news-full">
+                    <p>
+                        Плановые технические работы завершены. Сервер работает стабильно,
+                        пинг снижен, а администрация уже на посту. Спасибо за терпение!
+                    </p>
+                    <p>
+                        В рамках профилактики были обновлены серверные плагины, очищены
+                        старые логи и пересобраны списки карт. Все текущие VIP-статусы и
+                        привилегии сохранены.
+                    </p>
+                </div>
+
+                <label for="news-4" class="btn btn-secondary btn-sm news-toggle-label">
+                    <span class="label-open">Читать далее</span>
+                    <span class="label-close">Свернуть</span>
+                </label>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>© CSDM — CS 1.6 SERVER</p>
+            <div class="footer-links">
+                <label for="panel-register" class="footer-link">Регистрация</label>
+                <label for="panel-login" class="footer-link">Войти</label>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

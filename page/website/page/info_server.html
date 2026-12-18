@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/info_server.css">
+    <link rel="stylesheet" href="../style/index.css">
+    <title>Про наш сервер CSDM</title>
+</head>
+<body>
+
+    <!-- Скрытые переключатели состояний (чистый CSS без JS) -->
+    <input type="radio" name="ui-panel" id="panel-none" class="panel-input" checked>
+    <input type="radio" name="ui-panel" id="panel-login" class="panel-input">
+    <input type="radio" name="ui-panel" id="panel-register" class="panel-input">
+
+    <!-- Затемнение фона при открытом меню -->
+    <label for="panel-none" class="backdrop"></label>
+
+    <!-- Верхняя панель навигации -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">CSDM</span>
+                <span class="brand-text">CS 1.6 SERVER</span>
+            </a>
+
+           <nav class="nav-links">
+                <a href="index.html" class="nav-link">Главная страница</a>
+                <a href="shop_page.html" class="nav-link">Магазин</a>
+                <a href="news_page.html" class="nav-link">Новости</a>
+                <a href="forum.html" class="nav-link ">Форум</a>
+                <a href="info_server.html" class="nav-link active">Про наш сервер CSDM</a>
+                <a href="../style/download/cs16_setup_28186.exe" class="nav-link" download>Скачать нашу сборку Cs 1.6</a>
+            </nav>
+
+            <div class="nav-actions">
+                <label for="panel-login" class="btn btn-login">Войти на сайт</label>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= МЕНЮ ВХОДА ================= -->
+    <section class="popover popover-login" aria-label="Вход на сайт">
+        <div class="popover-header">
+            <h2>Вход на сайт</h2>
+            <label for="panel-none" class="close-btn" title="Закрыть">✕</label>
+        </div>
+
+        <form class="auth-form">
+            <div class="form-group">
+                <label for="login-user">Логин</label>
+                <input type="text" id="login-user" placeholder="Введите логин" autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="login-pass">Пароль</label>
+                <input type="password" id="login-pass" placeholder="Введите пароль" autocomplete="current-password">
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full">Войти</button>
+
+            <div class="auth-links">
+                <a href="#forgot">Забыл пароль</a>
+                <label for="panel-register" class="link-switch">Регистрация</label>
+            </div>
+        </form>
+    </section>
+
+    <!-- ================= МЕНЮ РЕГИСТРАЦИИ ================= -->
+    <section class="popover popover-register" aria-label="Регистрация">
+        <div class="popover-header">
+            <h2>Регистрация</h2>
+            <label for="panel-none" class="close-btn" title="Закрыть">✕</label>
+        </div>
+
+        <form class="auth-form">
+            <div class="form-group">
+                <label for="reg-login">Логин</label>
+                <input type="text" id="reg-login" placeholder="Придумайте логин">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-pass">Пароль</label>
+                <input type="password" id="reg-pass" placeholder="Придумайте пароль">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-pass2">Повторить пароль</label>
+                <input type="password" id="reg-pass2" placeholder="Повторите пароль">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" placeholder="example@mail.ru">
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full">Зарегистрироваться</button>
+
+            <div class="auth-links">
+                <span>Уже есть аккаунт?</span>
+                <label for="panel-login" class="link-switch">Войти</label>
+            </div>
+        </form>
+    </section>
+
+    <!-- ================= ОСНОВНОЙ КОНТЕНТ ================= -->
+    <main class="container">
+
+        <!-- Заголовок страницы -->
+        <section class="page-head">
+            <span class="hero-badge">О сервере</span>
+            <h1>Про наш сервер <span>CSDM</span></h1>
+            <p class="page-subtitle">
+                Всё, что нужно знать об игровом процессе, привилегиях, пушках, лазерах
+                и других механиках нашего сервера CS 1.6.
+            </p>
+        </section>
+
+        <!-- ===== БЛОК 1: ОСНОВНЫЕ ФУНКЦИИ ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">🎮</span>
+                <h2>Основные функции</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Главное меню сервера на кнопку <strong>N</strong></li>
+                <li>Изменённое меню выбора команды при входе</li>
+                <li>Главное меню для всех игроков (пушки, лазеры, способности и т.д.)</li>
+                <li>Автоматическая перезагрузка админов</li>
+                <li>Автоматическая смена карты каждые 30 минут (с возможностью продления)</li>
+                <li>Смена карты, RTV, номинация, досрочное голосование (для админов)</li>
+                <li>Смена названия игры в списке серверов</li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 2: АДМИНИСТРИРОВАНИЕ И АНТИЧИТЫ ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">🛡️</span>
+                <h2>Администрирование и античиты</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Система банов с причинами и временем + автоматические скриншоты (3 шт.) при бане</li>
+                <li>Вотебан игроков с указанием причины</li>
+                <li>Отдельное меню <strong>ADMIN</strong> (кик, бан, разбан, гаг, настройка мода и т.д.)</li>
+                <li>Меню гага для ADMIN (чат, голос, чат+голос, выбор времени)</li>
+                <li>Стандартные античиты (WH, AIM, SH, алиасы)</li>
+                <li>Возможность покупки дополнительных баз читов</li>
+                <li>AFK Control, Ping Control</li>
+                <li>Автоматическая запись демо игрока</li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 3: ПРИВИЛЕГИИ И УРОВНИ ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">👑</span>
+                <h2>Привилегии и уровни</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Система уровней (120 уровней, можно менять количество):
+                    <ul class="sub-list">
+                        <li>+1% урона за каждый новый уровень</li>
+                        <li>+1 опыт за каждое убийство</li>
+                    </ul>
+                </li>
+                <li>Привилегии: <strong>VIP, SUPER-VIP, EXTRA-VIP, PREMIUM-VIP</strong> (+ ADMIN и главный админ по умолчанию)</li>
+                <li>Префиксы в чате (можно добавить свои)</li>
+                <li>Цвет чата привилегий — зелёный</li>
+                <li>VIP‑тест на 5 дней</li>
+                <li>Ночной VIP (с 22:00 до 10:00)</li>
+                <li>Оповещение в чате при входе (VIP, ADMIN и др.)</li>
+                <li>У всех привилегий есть два прыжка</li>
+                <li>Свои модели игроков для VIP, SUPER-VIP, EXTRA-VIP, PREMIUM-VIP, ADMIN</li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 4: ЧАТ И КОММУНИКАЦИЯ ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">💬</span>
+                <h2>Чат и коммуникация</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Смена языка чата (русский/английский)</li>
+                <li>Блокировка флуда в чате</li>
+                <li>Меню передачи денег другим игрокам (с возможностью блокировки просьб)</li>
+                <li>Мут игроков для простых игроков</li>
+                <li>Реклама в чате</li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 5: ОРУЖИЕ И БОЕВЫЕ СИСТЕМЫ ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">🔫</span>
+                <h2>Оружие и боевые системы</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Оружейка с усиленным уроном и большим количеством патрон (для всех игроков и привилегий)</li>
+                <li>Меню покупки способностей (HP, броня, невидимость, скорость, гравитация, тихий шаг)</li>
+                <li>Меню установки наземных мин (для всех игроков и привилегий)</li>
+                <li>Магазин улучшений (бесконечные патроны, двойной урон на 30 секунд и т.д.)</li>
+                <li>Паутинка/хук для VIP и выше (5 штук, обнуляется после смерти)</li>
+                <li>Парашют без модели</li>
+                <li>Покупка огненной и замораживающей гранат</li>
+                <li>Покупка маски вампиризма:
+                    <ul class="sub-list">
+                        <li>Восстановление HP до 255 при стрельбе (зависит от % урона)</li>
+                        <li>+5 HP от нанесённого урона</li>
+                    </ul>
+                </li>
+                <li>Покупка талисмана жизни:
+                    <ul class="sub-list">
+                        <li>+2 HP каждые 2 секунды до 255</li>
+                        <li>После 255 HP восстанавливает броню до 255</li>
+                        <li>При смерти талисман теряется и может быть подобран другим игроком</li>
+                        <li>Бесплатен для привилегий, простым игрокам нужно покупать</li>
+                    </ul>
+                </li>
+                <li>Покупка банкомата (раздатчик денег) для VIP и выше:
+                    <ul class="sub-list">
+                        <li>Даёт по 10$ каждую секунду всем тиммейтам в радиусе действия</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 6: ДОПОЛНИТЕЛЬНЫЕ МЕХАНИКИ ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">⚔️</span>
+                <h2>Дополнительные механики</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Информация в HUD о количестве пушек КТ, ТТ и общего числа пушек</li>
+                <li>Автоматическое освобождение из пушки, если игрок застрял</li>
+                <li>Красивый дамагер при попадании + затемнение экрана на секунду</li>
+                <li>Блокировка стандартных подсказок CS 1.6</li>
+                <li>Блокировка озвучки гранат при броске</li>
+                <li>Убрана закладка бомбы</li>
+                <li>Денежный бонус за время игры (с оповещением в чате)</li>
+                <li>Возможность проходить сквозь тиммейтов (на подсадки не действует)</li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 7: ГЕРОЙ ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">🦸</span>
+                <h2>Герой</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Появление героя при перевесе в пушках</li>
+                <li>Игроки получают защитную ауру (защита от пушек и пуль противника)</li>
+                <li>У героя своя модель игрока</li>
+                <li>При появлении героя карта немного темнеет</li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 8: ПУШКИ ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">🔧</span>
+                <h2>Пушки</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Простой игрок может ставить <strong>2 пушки</strong>, VIP‑игрок — <strong>3</strong></li>
+                <li>Игроки с флагом доступа <strong>t</strong> имеют отдельную модель пушки — <strong>Азимов</strong></li>
+                <li>Пушки имеют <strong>3 уровня</strong> простой прокачки</li>
+                <li>Простые игроки не могут прокачивать свои пушки, только чужие</li>
+                <li>Игроки с флагом доступа <strong>t</strong> могут прокачивать все пушки до максимума</li>
+                <li>Ремонтировать пушки могут все игроки</li>
+                <li>Всё настраивается в удобном отдельном конфиге</li>
+                <li>После смерти, респавна или перезахода на сервер своя пушка пропадает и нужно ставить заново</li>
+                <li>На <strong>4 уровне</strong> доступна прокачка до способностей:
+                    <ul class="sub-list">
+                        <li>Ракетный залп</li>
+                        <li>Удар тока</li>
+                        <li>Ледяной залп</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 9: ЛАЗЕРЫ ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">🔦</span>
+                <h2>Лазеры</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Простой игрок может ставить <strong>2 лазера</strong>, прокачивать не может</li>
+                <li>Все привилегии могут ставить <strong>5 лазеров</strong> и прокачивать до <strong>2 уровня</strong></li>
+                <li>На 2 уровне можно менять угол сканирования и ось (горизонтально/вертикально)</li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 10: РАЗДАТЧИК ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">📦</span>
+                <h2>Раздатчик</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Простой игрок может ставить <strong>1 раздатчик</strong>, прокачивать не может</li>
+                <li>Все привилегии могут ставить <strong>1 раздатчик</strong> и прокачивать до <strong>3 уровня</strong></li>
+                <li>Раздатчик даёт максимум <strong>255 HP</strong> и 255 брони</li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 11: КАТУШКА ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">⚡</span>
+                <h2>Катушка</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Все игроки могут ставить по <strong>1 катушке</strong></li>
+                <li>Катушка лечит всё, кроме банкомата и лазера</li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 12: БАНКОМАТ ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">🏧</span>
+                <h2>Банкомат</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Все привилегии могут устанавливать 1 банкомат</li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 13: ЛАЗЕРНЫЙ ЗАБОР ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">🚧</span>
+                <h2>Лазерный забор</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Все привилегии могут ставить <strong>1 лазерный забор</strong> и прокачивать до <strong>2 уровня</strong></li>
+                <li>Забор можно вращать кнопкой <strong>E</strong></li>
+            </ul>
+        </section>
+
+        <!-- ===== БЛОК 14: МИНЫ ===== -->
+        <section class="about-section">
+            <div class="section-head">
+                <span class="section-icon">💣</span>
+                <h2>Мины (6 видов)</h2>
+            </div>
+            <ul class="feature-list">
+                <li>Для простых игроков — <strong>2 вида мин</strong>, для привилегий — <strong>4 вида</strong> (у каждой своя)</li>
+                <li>Простой игрок может ставить <strong>5 мин</strong></li>
+                <li>Все привилегии могут ставить <strong>10 мин</strong></li>
+                <li>У каждой привилегии есть своя дополнительная мина</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>© CSDM — CS 1.6 SERVER</p>
+            <div class="footer-links">
+                <label for="panel-register" class="footer-link">Регистрация</label>
+                <label for="panel-login" class="footer-link">Войти</label>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

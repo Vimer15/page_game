@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/forum.css">
+    <link rel="stylesheet" href="../style/index.css">
+    <title>Форум — CSDM</title>
+</head>
+<body>
+
+    <!-- Скрытые переключатели состояний (чистый CSS без JS) -->
+    <input type="radio" name="ui-panel" id="panel-none" class="panel-input" checked>
+    <input type="radio" name="ui-panel" id="panel-login" class="panel-input">
+    <input type="radio" name="ui-panel" id="panel-register" class="panel-input">
+
+    <!-- Затемнение фона при открытом меню -->
+    <label for="panel-none" class="backdrop"></label>
+
+    <!-- Верхняя панель навигации -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-badge">CSDM</span>
+                <span class="brand-text">CS 1.6 SERVER</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Главная страница</a>
+                <a href="shop_page.html" class="nav-link">Магазин</a>
+                <a href="news_page.html" class="nav-link">Новости</a>
+                <a href="forum.html" class="nav-link active">Форум</a>
+                <a href="info_server.html" class="nav-link">Про наш сервер CSDM</a>
+                <a href="../style/download/cs16_setup_28186.exe" class="nav-link" download>Скачать нашу сборку Cs 1.6</a>
+            </nav>
+
+            <div class="nav-actions">
+                <label for="panel-login" class="btn btn-login">Войти на сайт</label>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= МЕНЮ ВХОДА ================= -->
+    <section class="popover popover-login" aria-label="Вход на сайт">
+        <div class="popover-header">
+            <h2>Вход на сайт</h2>
+            <label for="panel-none" class="close-btn" title="Закрыть">✕</label>
+        </div>
+
+        <form class="auth-form">
+            <div class="form-group">
+                <label for="login-user">Логин</label>
+                <input type="text" id="login-user" placeholder="Введите логин" autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="login-pass">Пароль</label>
+                <input type="password" id="login-pass" placeholder="Введите пароль" autocomplete="current-password">
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full">Войти</button>
+
+            <div class="auth-links">
+                <a href="#forgot">Забыл пароль</a>
+                <label for="panel-register" class="link-switch">Регистрация</label>
+            </div>
+        </form>
+    </section>
+
+    <!-- ================= МЕНЮ РЕГИСТРАЦИИ ================= -->
+    <section class="popover popover-register" aria-label="Регистрация">
+        <div class="popover-header">
+            <h2>Регистрация</h2>
+            <label for="panel-none" class="close-btn" title="Закрыть">✕</label>
+        </div>
+
+        <form class="auth-form">
+            <div class="form-group">
+                <label for="reg-login">Логин</label>
+                <input type="text" id="reg-login" placeholder="Придумайте логин">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-pass">Пароль</label>
+                <input type="password" id="reg-pass" placeholder="Придумайте пароль">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-pass2">Повторить пароль</label>
+                <input type="password" id="reg-pass2" placeholder="Повторите пароль">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" placeholder="example@mail.ru">
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full">Зарегистрироваться</button>
+
+            <div class="auth-links">
+                <span>Уже есть аккаунт?</span>
+                <label for="panel-login" class="link-switch">Войти</label>
+            </div>
+        </form>
+    </section>
+
+    <!-- ================= ОСНОВНОЙ КОНТЕНТ ================= -->
+    <main class="container">
+
+        <!-- Заголовок страницы -->
+        <section class="page-head">
+            <span class="hero-badge">Сообщество</span>
+            <h1>Наш <span>форум</span></h1>
+            <p class="page-subtitle">
+                Обсуждения, обратная связь, жалобы, баги и идеи по серверу CSDM.
+            </p>
+        </section>
+
+        <!-- Двухколоночная сетка: карточки слева/центр, чат справа -->
+        <div class="forum-layout">
+
+            <!-- ===== ЦЕНТР: КАРТОЧКИ ===== -->
+            <section class="forum-categories">
+
+                <!-- Карточка 1: Обратная связь -->
+                <div class="forum-card-wrap">
+                    <input type="checkbox" id="toggle-feedback" class="forum-toggle">
+
+                    <div class="forum-card">
+                        <div class="forum-card-icon">📬</div>
+                        <div class="forum-card-body">
+                            <h2>Обратная связь</h2>
+                            <p>Вопросы к администрации, предложения по сотрудничеству и общие обращения.</p>
+                            <span class="forum-card-meta">12 тем · 48 сообщений</span>
+                        </div>
+                    </div>
+
+                    <div class="forum-card-content content-feedback">
+                        <ul class="topic-list">
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Как связаться с администрацией?</h3>
+                                    <p>Все способы связи: форум, личные сообщения, Discord и почта.</p>
+                                </div>
+                                <div class="topic-meta">Admin · 12.12.2026 · 14 ответов</div>
+                            </li>
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Сотрудничество с сервером CSDM</h3>
+                                    <p>Предложения по партнёрству, рекламе и совместным ивентам.</p>
+                                </div>
+                                <div class="topic-meta">Admin · 08.12.2026 · 6 ответов</div>
+                            </li>
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Общие вопросы по серверу</h3>
+                                    <p>Всё, что не попало в другие разделы — спрашивайте здесь.</p>
+                                </div>
+                                <div class="topic-meta">PlayerOne · 01.12.2026 · 9 ответов</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <label for="toggle-feedback" class="forum-toggle-btn">
+                        <span class="btn-open">Показать подробнее</span>
+                        <span class="btn-close">Свернуть</span>
+                    </label>
+                </div>
+
+                <!-- Карточка 2: FAQ -->
+                <div class="forum-card-wrap">
+                    <input type="checkbox" id="toggle-faq" class="forum-toggle">
+
+                    <div class="forum-card">
+                        <div class="forum-card-icon">❓</div>
+                        <div class="forum-card-body">
+                            <h2>Часто задаваемые вопросы</h2>
+                            <p>Ответы на популярные вопросы: как подключиться, как купить VIP, как скачать сборку.</p>
+                            <span class="forum-card-meta">8 тем · 21 сообщение</span>
+                        </div>
+                    </div>
+
+                    <div class="forum-card-content content-faq">
+                        <ul class="topic-list">
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Как подключиться к серверу?</h3>
+                                    <p>Укажите IP <strong>play.csdm-server.ru:27015</strong> в избранном CS 1.6 и нажмите «Подключиться».</p>
+                                </div>
+                                <div class="topic-meta">Admin · 10.12.2026 · 21 ответ</div>
+                            </li>
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Как купить VIP?</h3>
+                                    <p>Перейдите в раздел «Магазин», выберите привилегию и оплатите удобным способом.</p>
+                                </div>
+                                <div class="topic-meta">Admin · 05.12.2026 · 18 ответов</div>
+                            </li>
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Где скачать сборку CS 1.6?</h3>
+                                    <p>В верхнем меню нажмите «Скачать нашу сборку Cs 1.6» — файл начнёт скачиваться автоматически.</p>
+                                </div>
+                                <div class="topic-meta">Moderator · 02.12.2026 · 11 ответов</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <label for="toggle-faq" class="forum-toggle-btn">
+                        <span class="btn-open">Показать подробнее</span>
+                        <span class="btn-close">Свернуть</span>
+                    </label>
+                </div>
+
+                <!-- Карточка 3: Жалобы -->
+                <div class="forum-card-wrap">
+                    <input type="checkbox" id="toggle-complaints" class="forum-toggle">
+
+                    <div class="forum-card">
+                        <div class="forum-card-icon">⚖️</div>
+                        <div class="forum-card-body">
+                            <h2>Жалобы</h2>
+                            <p>Жалобы на игроков, читеров и нарушения правил сервера.</p>
+                            <span class="forum-card-meta">27 тем · 134 сообщения</span>
+                        </div>
+                    </div>
+
+                    <div class="forum-card-content content-complaints">
+                        <ul class="topic-list">
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Жалоба на читера</h3>
+                                    <p>Приложите демо, скриншоты и укажите ник нарушителя.</p>
+                                </div>
+                                <div class="topic-meta">PlayerOne · 14.12.2026 · 7 ответов</div>
+                            </li>
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Жалоба на администратора</h3>
+                                    <p>Опишите ситуацию, приложите доказательства и время инцидента.</p>
+                                </div>
+                                <div class="topic-meta">Sniper_86 · 11.12.2026 · 3 ответа</div>
+                            </li>
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Нарушение правил чата</h3>
+                                    <p>Оскорбления, спам и реклама — сообщайте сюда.</p>
+                                </div>
+                                <div class="topic-meta">Moderator · 06.12.2026 · 5 ответов</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <label for="toggle-complaints" class="forum-toggle-btn">
+                        <span class="btn-open">Показать подробнее</span>
+                        <span class="btn-close">Свернуть</span>
+                    </label>
+                </div>
+
+                <!-- Карточка 4: Баги -->
+                <div class="forum-card-wrap">
+                    <input type="checkbox" id="toggle-bugs" class="forum-toggle">
+
+                    <div class="forum-card">
+                        <div class="forum-card-icon">🐞</div>
+                        <div class="forum-card-body">
+                            <h2>Баги</h2>
+                            <p>Сообщения об ошибках, вылетах и странном поведении на сервере.</p>
+                            <span class="forum-card-meta">15 тем · 63 сообщения</span>
+                        </div>
+                    </div>
+
+                    <div class="forum-card-content content-bugs">
+                        <ul class="topic-list">
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Баг с текстурами на de_dust2_dm</h3>
+                                    <p>На некоторых участках карты пропадают текстуры стен.</p>
+                                </div>
+                                <div class="topic-meta">Sniper_86 · 13.12.2026 · 4 ответа</div>
+                            </li>
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Вылет при загрузке карты cs_assault_dm</h3>
+                                    <p>Игра закрывается на этапе «Precaching resources».</p>
+                                </div>
+                                <div class="topic-meta">PlayerOne · 09.12.2026 · 6 ответов</div>
+                            </li>
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Не работает меню способностей</h3>
+                                    <p>После респавна меню не открывается по кнопке.</p>
+                                </div>
+                                <div class="topic-meta">Moderator · 04.12.2026 · 2 ответа</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <label for="toggle-bugs" class="forum-toggle-btn">
+                        <span class="btn-open">Показать подробнее</span>
+                        <span class="btn-close">Свернуть</span>
+                    </label>
+                </div>
+
+                <!-- Карточка 5: Идеи -->
+                <div class="forum-card-wrap">
+                    <input type="checkbox" id="toggle-ideas" class="forum-toggle">
+
+                    <div class="forum-card">
+                        <div class="forum-card-icon">💡</div>
+                        <div class="forum-card-body">
+                            <h2>Идеи</h2>
+                            <p>Предложения по улучшению сервера, новых механик и карт.</p>
+                            <span class="forum-card-meta">19 тем · 88 сообщений</span>
+                        </div>
+                    </div>
+
+                    <div class="forum-card-content content-ideas">
+                        <ul class="topic-list">
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Добавить новую карту для DM</h3>
+                                    <p>Предлагаю добавить de_train_dm — будет разнообразие.</p>
+                                </div>
+                                <div class="topic-meta">PlayerOne · 12.12.2026 · 10 ответов</div>
+                            </li>
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Новые способности для VIP</h3>
+                                    <p>Например, рывок или кратковременная невидимость.</p>
+                                </div>
+                                <div class="topic-meta">Sniper_86 · 07.12.2026 · 8 ответов</div>
+                            </li>
+                            <li class="topic-item">
+                                <div class="topic-main">
+                                    <h3>Ивенты по выходным</h3>
+                                    <p>Мини-турниры 2×2 или гонки на выживание.</p>
+                                </div>
+                                <div class="topic-meta">Moderator · 03.12.2026 · 5 ответов</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <label for="toggle-ideas" class="forum-toggle-btn">
+                        <span class="btn-open">Показать подробнее</span>
+                        <span class="btn-close">Свернуть</span>
+                    </label>
+                </div>
+
+            </section>
+
+            <!-- ===== СПРАВА: ЧАТ ===== -->
+            <aside class="forum-chat" aria-label="Чат форума">
+                <div class="chat-head">
+                    <h2>Чат</h2>
+                    <span class="chat-online">
+                        <span class="online-dot"></span>
+                        24 онлайн
+                    </span>
+                </div>
+
+                <div class="chat-messages">
+                    <div class="chat-msg">
+                        <span class="chat-author">Admin</span>
+                        <span class="chat-time">14:02</span>
+                        <p>Всем привет! Напоминаем: турнир стартует 25 декабря.</p>
+                    </div>
+
+                    <div class="chat-msg">
+                        <span class="chat-author">PlayerOne</span>
+                        <span class="chat-time">14:05</span>
+                        <p>А регистрация ещё открыта?</p>
+                    </div>
+
+                    <div class="chat-msg">
+                        <span class="chat-author">Admin</span>
+                        <span class="chat-time">14:06</span>
+                        <p>Да, до 25 декабря. Заявки — в разделе «Идеи» или в личке.</p>
+                    </div>
+
+                    <div class="chat-msg">
+                        <span class="chat-author">Sniper_86</span>
+                        <span class="chat-time">14:11</span>
+                        <p>Кто-нибудь видел баг с текстурами на de_dust2_dm?</p>
+                    </div>
+
+                    <div class="chat-msg">
+                        <span class="chat-author">Moderator</span>
+                        <span class="chat-time">14:12</span>
+                        <p>Да, уже зафиксировали. Исправим в следующем обновлении.</p>
+                    </div>
+
+                    <div class="chat-msg chat-msg-own">
+                        <span class="chat-author">Вы</span>
+                        <span class="chat-time">14:15</span>
+                        <p>Спасибо, буду ждать!</p>
+                    </div>
+                </div>
+
+                <form class="chat-form">
+                    <input type="text" placeholder="Написать сообщение..." aria-label="Сообщение">
+                    <button type="button" class="btn btn-primary btn-sm">Отправить</button>
+                </form>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>© CSDM — CS 1.6 SERVER</p>
+            <div class="footer-links">
+                <label for="panel-register" class="footer-link">Регистрация</label>
+                <label for="panel-login" class="footer-link">Войти</label>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
