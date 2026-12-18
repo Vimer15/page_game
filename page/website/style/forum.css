@@ -1,0 +1,518 @@
+/* ================= СТРАНИЦА ФОРУМА ================= */
+
+.forum-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: clamp(16px, 2.5vw, 24px);
+    align-items: start;
+}
+
+/* ----- Карточки категорий ----- */
+.forum-categories {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2vw, 18px);
+}
+
+.forum-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: rgba(24, 27, 34, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: clamp(18px, 2.5vw, 24px);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--transition-base),
+                transform var(--transition-base),
+                box-shadow var(--transition-base),
+                background var(--transition-base);
+}
+
+.forum-card:hover {
+    border-color: var(--border-hover);
+    background: rgba(32, 36, 46, 0.85);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.forum-card-icon {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.forum-card-body h2 {
+    font-size: clamp(17px, 2vw, 20px);
+    line-height: 1.3;
+    margin-bottom: 6px;
+    color: var(--text-main);
+}
+
+.forum-card-body p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 10px;
+}
+
+.forum-card-meta {
+    font-size: 12.5px;
+    color: var(--text-dim);
+}
+
+/* ----- Чат справа ----- */
+.forum-chat {
+    position: sticky;
+    top: 88px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(24, 27, 34, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+    max-height: calc(100vh - 120px);
+}
+
+.chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.chat-head h2 {
+    font-size: 17px;
+}
+
+.chat-online {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 3px 10px;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--online-green);
+    box-shadow: 0 0 0 3px rgba(87, 214, 138, 0.18);
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(87, 214, 138, 0.18); }
+    50%      { box-shadow: 0 0 0 6px rgba(87, 214, 138, 0.08); }
+}
+
+.chat-messages {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scrollbar-width: thin;
+}
+
+.chat-msg {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+}
+
+.chat-msg-own {
+    background: rgba(207, 212, 224, 0.12);
+    border-color: var(--accent);
+}
+
+.chat-author {
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 12.5px;
+}
+
+.chat-time {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-left: 6px;
+}
+
+.chat-msg p {
+    color: var(--text-muted);
+    margin-top: 3px;
+    font-size: 13.5px;
+}
+
+.chat-msg-own p {
+    color: var(--text-main);
+}
+
+.chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--border-color);
+    background: rgba(19, 22, 29, 0.6);
+}
+
+.chat-form input {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color var(--transition-base),
+                box-shadow var(--transition-base);
+}
+
+.chat-form input::placeholder {
+    color: var(--text-dim);
+}
+
+.chat-form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(207, 212, 224, 0.12);
+}
+
+.chat-form .btn {
+    flex: 0 0 auto;
+}
+
+/* ----- Адаптивность ----- */
+@media (max-width: 960px) {
+    .forum-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .forum-chat {
+        position: static;
+        max-height: 420px;
+    }
+}
+
+@media (max-width: 640px) {
+    .forum-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .forum-card-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+        border-radius: 10px;
+    }
+
+    .forum-card-body p {
+        font-size: 13.5px;
+    }
+
+    .chat-head {
+        padding: 14px 16px;
+    }
+
+    .chat-messages {
+        padding: 12px 14px;
+    }
+
+    .chat-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .chat-form .btn {
+        width: 100%;
+    }
+}/* ================= СТРАНИЦА РАЗДЕЛА ФОРУМА ================= */
+
+.section-topbar {
+    margin-bottom: clamp(16px, 2.5vw, 22px);
+}
+
+.forum-section {
+    background: rgba(24, 27, 34, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: clamp(20px, 3vw, 28px);
+    margin-bottom: clamp(18px, 2.5vw, 24px);
+    display: none;
+}
+
+.forum-section:target {
+    display: block;
+}
+
+/* Если якорь не задан — показываем первый раздел */
+body:not(:has(.forum-section:target)) .forum-section:first-of-type {
+    display: block;
+}
+
+.forum-section .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.forum-section .section-head h1 {
+    font-size: clamp(20px, 3vw, 28px);
+    line-height: 1.2;
+}
+
+.section-icon {
+    font-size: 22px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.forum-section .section-desc {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    max-width: 780px;
+}
+
+.topic-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.topic-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(32, 36, 46, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: border-color var(--transition-base),
+                background var(--transition-base);
+}
+
+.topic-item:hover {
+    border-color: var(--border-hover);
+    background: rgba(32, 36, 46, 0.85);
+}
+
+.topic-main h3 {
+    font-size: 15.5px;
+    margin-bottom: 4px;
+    color: var(--text-main);
+}
+
+.topic-main p {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.topic-meta {
+    font-size: 12px;
+    color: var(--text-dim);
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .forum-section {
+        padding: 16px;
+    }
+
+    .topic-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .topic-meta {
+        white-space: normal;
+    }
+}
+/* ================= РАСКРЫТИЕ КАРТОЧЕК ФОРУМА ================= */
+
+.forum-card-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Скрытый чекбокс */
+.forum-toggle {
+    display: none;
+}
+
+/* Содержимое скрыто по умолчанию */
+.forum-card-content {
+    display: none;
+    padding: 14px 16px;
+    background: rgba(24, 27, 34, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    animation: slideDown 0.22s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Показ содержимого при отмеченном чекбоксе */
+.forum-toggle:checked ~ .forum-card-content {
+    display: block;
+}
+
+/* Подсветка карточки при открытом состоянии */
+.forum-toggle:checked ~ .forum-card {
+    border-color: var(--accent);
+    background: rgba(32, 36, 46, 0.95);
+}
+
+/* Кнопка-переключатель */
+.forum-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    background: var(--btn-secondary-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    transition: background var(--transition-base),
+                border-color var(--transition-base),
+                color var(--transition-base);
+}
+
+.forum-toggle-btn:hover {
+    background: var(--btn-secondary-hover);
+    border-color: var(--border-hover);
+}
+
+/* Подписи кнопки */
+.forum-toggle-btn .btn-close {
+    display: none;
+}
+
+.forum-toggle:checked ~ .forum-toggle-btn .btn-open {
+    display: none;
+}
+
+.forum-toggle:checked ~ .forum-toggle-btn .btn-close {
+    display: inline;
+}
+
+/* Список тем внутри раскрытой карточки */
+.topic-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.topic-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(32, 36, 46, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: border-color var(--transition-base),
+                background var(--transition-base);
+}
+
+.topic-item:hover {
+    border-color: var(--border-hover);
+    background: rgba(32, 36, 46, 0.85);
+}
+
+.topic-main h3 {
+    font-size: 14.5px;
+    margin-bottom: 4px;
+    color: var(--text-main);
+}
+
+.topic-main p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.topic-meta {
+    font-size: 12px;
+    color: var(--text-dim);
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .forum-card-content {
+        padding: 12px;
+    }
+
+    .topic-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .topic-meta {
+        white-space: normal;
+    }
+
+    .forum-toggle-btn {
+        align-self: stretch;
+        width: 100%;
+    }
+}
